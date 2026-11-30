@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Encuesta a empresas del sector odontológico | PEDI FOUNNE</title>
+<meta name="description" content="Encuesta de 5 minutos para empresas proveedoras del sector odontológico. Plan Estratégico de Desarrollo Institucional 2027–2032, Facultad de Odontología, UNNE.">
+<meta property="og:title" content="Encuesta a empresas del sector odontológico">
+<meta property="og:description" content="Su mirada cuenta para el futuro de la Facultad de Odontología de la UNNE. Lleva 5 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1b3a; --muted:#585a76; --paper:#f6f6fb; --card:#fff; --line:#d9dbea;
+  --blue:#2d6bd6; --teal:#0f9b98; --purple:#6a3fb5; --purple-d:#53309a;
+  --err:#b3261e; --ok:#12705b;
+  --arc:linear-gradient(90deg,var(--blue),var(--teal) 55%,var(--purple));
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Archivo",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:fixed;inset:0 0 auto 0;height:4px;background:transparent;z-index:10}
+.bar i{display:block;height:100%;width:0;background:var(--arc);transition:width .15s linear}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 96px}
+
+/* encabezado */
+header{position:relative;padding:36px 0 8px;overflow:hidden}
+header svg{position:absolute;right:-6px;top:16px;width:128px;height:124px;pointer-events:none}
+.sello{font:600 14px/1.3 "Archivo",sans-serif;color:var(--muted);max-width:13.5em;position:relative}
+h1{font:700 clamp(30px,8vw,40px)/1.08 "Archivo",sans-serif;font-stretch:90%;letter-spacing:-.01em;margin:22px 0 12px;position:relative;max-width:12em}
+.lead{margin:0 0 6px;color:var(--ink);max-width:34em;position:relative}
+.meta{margin:14px 0 0;font-size:15px;color:var(--muted);position:relative}
+
+/* secciones */
+fieldset{border:0;margin:28px 0 0;padding:0;min-width:0}
+legend{padding:0;font:700 24px/1.2 "Archivo",sans-serif;font-stretch:90%;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.sec-note{margin:0 0 14px;color:var(--muted);font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.q>label.t,.q>.t{display:block;font-weight:600;margin-bottom:2px}
+.q .hint{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}
+.req{color:var(--purple-d);font-weight:700}
+
+/* opciones */
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt>span{display:flex;align-items:center;gap:12px;align-items:flex-start;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .12s,background .12s}
+.opt>span::before{content:"";flex:none;margin-top:2px;width:20px;height:20px;border:2px solid #9a9cb8;border-radius:5px;background:#fff}
+.opt.radio>span::before{border-radius:50%}
+.opt input:checked+span{border-color:var(--purple);background:#f1ecfb}
+.opt input:checked+span::before{border-color:var(--purple);background:var(--purple) center/12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.6 2.6L10 3.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.opt.radio input:checked+span::before{background:#fff;box-shadow:inset 0 0 0 4px var(--purple)}
+.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.opt input:disabled+span{opacity:.45}
+.otro{margin-top:8px}
+.opt .txt{flex:1;min-width:0}
+
+/* campos de texto */
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+
+/* escalas */
+.comp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.comp h3{font:600 17px/1.3 "Archivo",sans-serif;margin:0 0 12px}
+.scale{margin-top:10px}
+.scale .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px}
+.scale .lab b{color:var(--ink);font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.chips.ns{grid-template-columns:repeat(5,1fr) 1.5fr}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;background:#fff;transition:background .12s,border-color .12s,color .12s}
+.chip input:checked+span{background:var(--purple);border-color:var(--purple);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.ends{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:13px;color:var(--muted);margin-top:4px}
+.ends.ns{grid-template-columns:repeat(5,1fr) 1.5fr}
+.ends span:last-child{grid-column:5;text-align:right}
+.ends span:first-child{grid-column:1;white-space:nowrap}
+
+/* profundizaciones opcionales */
+details.mas{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.mas summary{cursor:pointer;font-weight:600;color:var(--purple-d);min-height:44px;display:flex;align-items:center;list-style:none}
+details.mas summary::-webkit-details-marker{display:none}
+details.mas summary::before{content:"+";flex:none;width:22px;height:22px;margin-right:10px;border:1.5px solid var(--purple-d);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:16px}
+details.mas[open] summary::before{content:"\2212"}
+details.mas summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+details.mas textarea{margin-top:6px}
+details.mas .hint{margin:0 0 4px}
+/* envío */
+.consent{margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{font:700 18px/1 "Archivo",sans-serif;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--purple);color:#fff;cursor:pointer;margin-top:20px}
+button:hover{background:var(--purple-d)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:progress}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.msg.err{background:#fdeceb;color:var(--err);border:1px solid #f2bcb8}
+.priv{font-size:14px;color:var(--muted);margin:14px 0 0}
+.gracias{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 20px;margin-top:28px}
+.gracias h2{font:700 28px/1.15 "Archivo",sans-serif;font-stretch:90%;margin:0 0 10px}
+.gracias::before{content:"";display:block;height:6px;width:96px;border-radius:6px;background:var(--arc);margin-bottom:18px}
+footer{margin-top:36px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<div class="wrap">
+
+<header>
+  <svg viewBox="8 36 312 296" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2d6bd6"/><stop offset=".55" stop-color="#0f9b98"/><stop offset="1" stop-color="#6a3fb5"/>
+    </linearGradient></defs>
+    <path d="M20 330 A250 250 0 0 1 270 80" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="282" cy="68" r="26" fill="#6a3fb5"/>
+  </svg>
+  <p class="sello">Plan Estratégico de Desarrollo Institucional 2027–2032<br>Facultad de Odontología, UNNE</p>
+  <h1>Encuesta a empresas del sector odontológico</h1>
+  <p class="lead">La Facultad está definiendo su plan para los próximos seis años. Las empresas que abastecen, equipan y capacitan a los odontólogos ven antes que nadie qué está cambiando en la profesión.</p>
+  <p class="meta">Lleva unos 6 minutos y se responde desde el celular. Quien quiera extenderse en algún tema encontrará un espacio opcional para hacerlo.</p>
+</header>
+
+<form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset id="s1">
+    <legend>Su empresa</legend>
+    <div class="q" id="q-tipo"></div>
+    <div class="q" id="q-vinculo"></div>
+  </fieldset>
+
+  <fieldset id="s1b">
+    <legend>Su rol</legend>
+    <p class="sec-note">Sirve para entender desde dónde se responde. Los informes agrupan las respuestas y no publican nombres.</p>
+    <div class="q">
+      <label class="t" for="rol">Función en la empresa</label>
+      <select id="rol" name="rol">
+        <option value="">Elegir</option>
+        <option>Dirección o propiedad</option>
+        <option>Gerencia o jefatura comercial</option>
+        <option>Representante o vendedor/a</option>
+        <option>Capacitación o asesoría científica</option>
+        <option>Servicio técnico o soporte</option>
+        <option>Marketing o producto</option>
+        <option>Otra</option>
+      </select>
+      <label class="t" for="anios" style="margin-top:14px">Años de trabajo en el sector odontológico</label>
+      <select id="anios" name="anios">
+        <option value="">Elegir</option>
+        <option>Menos de 2 años</option>
+        <option>2 a 5 años</option>
+        <option>6 a 10 años</option>
+        <option>11 a 20 años</option>
+        <option>Más de 20 años</option>
+      </select>
+    </div>
+    <div class="q" id="q-clientes"></div>
+    <div class="q" id="q-zona"></div>
+    <div class="q" id="q-relacion"></div>
+  </fieldset>
+
+  <fieldset id="s2">
+    <legend>Lo que viene</legend>
+    <div class="q" id="q-crecen"></div>
+    <div class="q">
+      <label class="t" for="sobrevendida">Una tecnología que hoy se promociona más de lo que se usa</label>
+      <span class="hint">Opcional</span>
+      <input type="text" id="sobrevendida" name="sobrevendida" maxlength="200" autocomplete="off">
+    </div>
+    <div class="q" style="padding-top:4px;padding-bottom:4px"><details class="mas"><summary>Agregar algo sobre lo que viene en la profesión</summary><span class="hint">Opcional. Opiniones, experiencias o conocimientos que quiera compartir.</span><textarea name="prof_futuro" maxlength="1200" aria-label="Comentarios sobre lo que viene en la profesión"></textarea></details></div>
+  </fieldset>
+
+  <fieldset id="s3">
+    <legend>Los profesionales que se reciben</legend>
+    <p class="sec-note">Para cada tema, indicar qué tan importante será en los próximos años y qué tan preparados ven hoy a los profesionales que conocen. Pueden quedar sin responder.</p>
+    <div id="comps"></div>
+    <div class="q">
+      <label class="t" for="caso">Un caso reciente en que un profesional joven no supo usar o resolver algo</label>
+      <span class="hint">Opcional. Sin nombres de personas.</span>
+      <textarea id="caso" name="caso" maxlength="800"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset id="s4">
+    <legend>Capacitación y vínculo con la Facultad</legend>
+    <div class="q" id="q-formatos"></div>
+    <div class="q" id="q-quien"></div>
+    <div class="q" id="q-colaborar"></div>
+    <div class="q">
+      <label class="t" for="cambio">Si la Facultad pudiera cambiar una sola cosa en los próximos cinco años, ¿qué cambiaría?</label>
+      <span class="hint">Opcional</span>
+      <textarea id="cambio" name="cambio" maxlength="800"></textarea>
+    </div>
+    <div class="q" style="padding-top:4px;padding-bottom:4px"><details class="mas"><summary>Agregar algo sobre capacitación y vínculo con la Facultad</summary><span class="hint">Opcional. Opiniones, experiencias o conocimientos que quiera compartir.</span><textarea name="prof_capac" maxlength="1200" aria-label="Comentarios sobre capacitación y vínculo con la Facultad"></textarea></details></div>
+  </fieldset>
+
+  <fieldset id="s5">
+    <legend>Contacto</legend>
+    <p class="sec-note">Opcional. Sirve solo para una entrevista breve de seguimiento.</p>
+    <div class="q">
+      <label class="t" for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="120">
+      <label class="t" for="empresa" style="margin-top:12px">Empresa</label>
+      <input type="text" id="empresa" name="empresa" autocomplete="organization" maxlength="120">
+      <label class="t" for="contacto" style="margin-top:12px">Correo o WhatsApp</label>
+      <input type="text" id="contacto" name="contacto" autocomplete="email" maxlength="120" inputmode="email">
+      <div class="opts"><label class="opt"><input type="checkbox" name="entrevista"><span>Acepto una entrevista breve de seguimiento</span></label></div>
+    </div>
+    <div class="q consent">
+      <div class="opts"><label class="opt"><input type="checkbox" id="consent" name="consent"><span><span class="txt">Entiendo que las respuestas se informan en conjunto, agrupadas por tipo de empresa y sin identificar nombres, salvo que lo autorice. <b class="req">Obligatorio</b></span></span></label></div>
+    </div>
+    <button type="submit" id="send">Enviar respuestas</button>
+    <div class="msg err" id="err" role="alert" hidden></div>
+    <p class="priv">La encuesta la realiza el equipo técnico In Situ para la Comisión de Apoyo del PEDI. Responderla no tiene ningún efecto sobre la relación comercial entre la empresa y la Facultad.</p>
+  </fieldset>
+</form>
+
+<section class="gracias" id="gracias" hidden tabindex="-1">
+  <h2>Gracias por responder</h2>
+  <p>Sus respuestas ya están registradas. Se van a sumar a las de otras empresas, a las entrevistas y a la encuesta a graduados para armar el diagnóstico del plan.</p>
+  <p>Si dejó un contacto, el equipo se comunicará para una entrevista breve.</p>
+</section>
+
+<footer>Facultad de Odontología, Universidad Nacional del Nordeste. Equipo técnico In Situ.</footer>
+</div>
+
+<script>
+/* Pegar acá la URL de la implementación de Apps Script (termina en /exec) */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyrPSsYiPyjrWatGOfBNfWDnJLsYS3nedB3hw55EILRI4p_xD90Ve62GykZA8ID68ISyw/exec";
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- preguntas ---------- */
+const GROUPS = [
+  {id:"q-tipo", name:"tipo", type:"checkbox", required:true, label:"¿A qué se dedica la empresa?", hint:"Elegir todas las que correspondan.",
+   opts:["Distribución de insumos y materiales","Fabricación o importación de insumos","Equipamiento y tecnología digital (escáner, imagen, CAD/CAM, impresión 3D)","Implantes y biomateriales","Ortodoncia y alineadores","Higiene y prevención oral","Medicamentos y anestésicos","Laboratorio de prótesis","Otro"], otro:true},
+  {id:"q-vinculo", name:"vinculo", type:"checkbox", label:"Vínculo actual con la Facultad", hint:"Elegir todas las que correspondan.",
+   opts:["Le provee productos o equipamiento","Vende a estudiantes o graduados","Dicta cursos o demostraciones","Auspicia actividades","Sin vínculo hasta ahora"]},
+  {id:"q-clientes", name:"clientes", type:"checkbox", label:"¿Con quiénes trabaja en el día a día?", hint:"Elegir todas las que correspondan.",
+   opts:["Odontólogos recién recibidos","Consultorios establecidos","Clínicas y centros odontológicos","Laboratorios de prótesis","Sector público y obras sociales","Instituciones de formación"]},
+  {id:"q-zona", name:"zona", type:"checkbox", label:"¿Qué zona atiende?", hint:"Elegir todas las que correspondan.",
+   opts:["Ciudad de Corrientes","Interior de Corrientes","Chaco","Misiones","Formosa","Otras provincias"]},
+  {id:"q-relacion", name:"relacion", type:"radio", label:"Su relación personal con la Facultad",
+   opts:["Egresado/a de la FOUNNE","Odontólogo/a egresado/a de otra facultad","Otra formación en salud","Sin formación en salud"]},
+  {id:"q-crecen", name:"crecen", type:"checkbox", max:3, label:"¿Qué productos o tecnologías van a crecer más en los consultorios de la región en los próximos 5 a 10 años?", hint:"Elegir hasta 3.",
+   opts:["Escáner intraoral y flujo digital","Diseño y fabricación digital (CAD/CAM, impresión 3D)","Radiología e imagen digital (tomografía)","Implantes y biomateriales","Ortodoncia con alineadores","Odontología mínimamente invasiva y adhesiva","Inteligencia artificial en diagnóstico","Bioseguridad y control de infecciones","Gestión digital del consultorio","Otro"], otro:true},
+  {id:"q-formatos", name:"formatos", type:"checkbox", max:3, label:"¿Qué formatos de capacitación serían más útiles para los profesionales de la región?", hint:"Elegir hasta 3.",
+   opts:["Cursos cortos presenciales","Cursos virtuales","Prácticas con equipamiento en la Facultad","Posgrados y especializaciones","Pasantías en empresas o consultorios","Jornadas con demostración de productos"]},
+  {id:"q-quien", name:"quien", type:"radio", label:"¿Quién debería ofrecer esa capacitación?",
+   opts:["La Facultad","Las empresas","Los colegios profesionales","Una combinación de actores"]},
+  {id:"q-colaborar", name:"colaborar", type:"checkbox", label:"¿Cómo podría colaborar su empresa con la Facultad?", hint:"Elegir todas las que correspondan.",
+   opts:["Capacitaciones o demostraciones","Préstamo o comodato de equipamiento","Prácticas o pasantías","Charlas de especialistas","Beneficios para estudiantes y graduados","Por ahora no"], otro:true}
+];
+const mas = (id,t)=>`<details class="mas"><summary>Agregar algo sobre este tema</summary><span class="hint">Opcional. Opiniones, experiencias o conocimientos que quiera compartir.</span><textarea name="prof_${id}" maxlength="1200" aria-label="Comentarios sobre ${esc(t)}"></textarea></details>`;
+const COMPS = [
+  ["c1","Uso de tecnología digital"],
+  ["c2","Criterio para elegir materiales y equipos"],
+  ["c3","Actualización en técnicas y materiales nuevos"],
+  ["c4","Bioseguridad y control de infecciones"],
+  ["c5","Gestión del consultorio (costos, compras, stock)"],
+  ["c6","Comunicación con el paciente"],
+  ["c7","Trabajo con el laboratorio y otras especialidades"]
+];
+
+function buildGroup(g){
+  const host = $("#"+g.id);
+  let h = `<span class="t">${esc(g.label)}${g.required?' <span class="req">Obligatorio</span>':''}</span>`;
+  if(g.hint) h += `<span class="hint">${esc(g.hint)}</span>`;
+  h += `<div class="opts" role="group" aria-label="${esc(g.label)}">`;
+  g.opts.forEach((o,i)=>{
+    h += `<label class="opt ${g.type==='radio'?'radio':''}"><input type="${g.type}" name="${g.name}" value="${esc(o)}"><span>${esc(o)}</span></label>`;
+  });
+  h += `</div>`;
+  if(g.otro) h += `<input class="otro" type="text" name="${g.name}_otro" placeholder="Especificar" maxlength="120" hidden aria-label="Otro, especificar">`;
+  host.innerHTML = h;
+  const boxes = [...host.querySelectorAll('input[type=checkbox],input[type=radio]')];
+  const otroIn = host.querySelector('.otro');
+  const sync = () => {
+    if(g.max){
+      const n = boxes.filter(b=>b.checked).length;
+      boxes.forEach(b=>{ b.disabled = (n>=g.max && !b.checked); });
+    }
+    if(otroIn){
+      const ob = boxes.find(b=>b.value==="Otro");
+      otroIn.hidden = !(ob && ob.checked);
+    }
+  };
+  boxes.forEach(b=>b.addEventListener('change',sync));
+}
+GROUPS.forEach(buildGroup);
+
+function chips(name, withNS){
+  let h = `<div class="chips ${withNS?'ns':''}">`;
+  for(let i=1;i<=5;i++) h += `<label class="chip"><input type="radio" name="${name}" value="${i}" aria-label="${i} de 5"><span>${i}</span></label>`;
+  if(withNS) h += `<label class="chip"><input type="radio" name="${name}" value="ns" aria-label="No sé"><span>No sé</span></label>`;
+  return h + `</div>`;
+}
+$("#comps").innerHTML = COMPS.map(([id,t])=>`
+  <div class="comp" role="group" aria-label="${esc(t)}">
+    <h3>${esc(t)}</h3>
+    <div class="scale"><div class="lab"><b>Importancia en los próximos años</b></div>${chips('imp_'+id,false)}<div class="ends"><span>Poca</span><span>Mucha</span></div></div>
+    <div class="scale"><div class="lab"><b>Preparación actual de los profesionales</b></div>${chips('prep_'+id,true)}<div class="ends ns"><span>Poca</span><span>Mucha</span></div></div>
+    ${mas(id,t)}
+  </div>`).join("");
+
+/* ---------- progreso de lectura ---------- */
+const prog = $("#prog");
+const onScroll = () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  prog.style.width = Math.min(100, Math.max(0, p*100)) + "%";
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- envío ---------- */
+const form = $("#f"), err = $("#err"), send = $("#send");
+const subId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(16).slice(2));
+const val = n => (form.elements[n] && form.elements[n].value || "").trim();
+const many = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
+const showErr = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center",behavior:"smooth"}); };
+
+form.addEventListener('submit', async ev => {
+  ev.preventDefault(); err.hidden = true;
+  if(val('web')) return;                                   // trampa para bots
+  if(!many('tipo').length){ showErr("Falta indicar a qué se dedica la empresa."); $("#q-tipo").scrollIntoView({block:"center"}); return; }
+  if(!$("#consent").checked){ showErr("Para enviar, hay que marcar la casilla de aceptación."); return; }
+  if(!/^https:\/\/script\.google\.com\//.test(ENDPOINT)){ showErr("El formulario todavía no está conectado a la planilla. Avisar al equipo técnico."); return; }
+
+  const data = {
+    id: subId, ts: new Date().toISOString(),
+    origen: new URLSearchParams(location.search).get('o') || "",
+    tipo: many('tipo'), tipo_otro: val('tipo_otro'), rol: val('rol'), anios: val('anios'),
+    clientes: many('clientes'), zona: many('zona'), relacion: many('relacion').join(""),
+    vinculo: many('vinculo'), vinculo_otro: "",
+    crecen: many('crecen'), crecen_otro: val('crecen_otro'), sobrevendida: val('sobrevendida'),
+    caso: val('caso'),
+    formatos: many('formatos'), quien: many('quien').join(""),
+    colaborar: many('colaborar'), colaborar_otro: val('colaborar_otro'),
+    cambio: val('cambio'),
+    nombre: val('nombre'), empresa: val('empresa'), contacto: val('contacto'),
+    entrevista: form.elements['entrevista'].checked, consentimiento: true
+  };
+  data.prof_futuro = val('prof_futuro'); data.prof_capac = val('prof_capac');
+  COMPS.forEach(([id])=>{ data['prof_'+id] = val('prof_'+id); });
+  COMPS.forEach(([id])=>{ data['imp_'+id] = many('imp_'+id).join(""); data['prep_'+id] = many('prep_'+id).join(""); });
+
+  send.disabled = true; send.textContent = "Enviando…";
+  try{
+    await fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data)});
+    form.hidden = true; document.querySelector('header').hidden = true;
+    const g = $("#gracias"); g.hidden = false; g.focus(); scrollTo({top:0});
+  }catch(e){
+    send.disabled = false; send.textContent = "Enviar respuestas";
+    showErr("No se pudo enviar. Revisar la conexión y volver a tocar el botón; las respuestas siguen en pantalla.");
+  }
+});
+</script>
+</body>
+</html>
